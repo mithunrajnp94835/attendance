@@ -1,65 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Attendance Tracker</title>
-  <link rel="stylesheet" href="style1.css">
 
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#14213d">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Attendance">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Tracker | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style1.css">
+
+    <style>
+        /* DASHBOARD */
+
+        body {
+            padding: 25px 18px 100px;
+        }
+
+        .dashboard {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .dashboard-header {
+            margin-bottom: 28px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 27px;
+            margin-bottom: 6px;
+            color: var(--ink);
+        }
+
+        .dashboard-header p {
+            color: var(--mute);
+            font-size: 14px;
+        }
+
+        /* SUMMARY */
+
+        .dashboard-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 17px;
+        }
+
+        .summary-card span {
+            color: var(--mute);
+            font-size: 13px;
+        }
+
+        .summary-card h2 {
+            color: var(--ink);
+            font-size: 25px;
+            margin-top: 5px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            color: var(--ink);
+            font-size: 19px;
+        }
+
+        /* TIMETABLE CARDS */
+
+        #timetableList {
+            display: grid;
+            gap: 15px;
+        }
+
+        .timetable-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            transition: 0.2s;
+        }
+
+        .timetable-card:hover {
+            border-color: var(--mute);
+        }
+
+        .tt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .tt-header h3 {
+            color: var(--ink);
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .tt-icon {
+            font-size: 25px;
+        }
+
+        .active-status,
+        .inactive-status {
+            display: inline-block;
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 20px;
+        }
+
+        .active-status {
+            color: #16834b;
+            background: #dcfce7;
+        }
+
+        .inactive-status {
+            color: #777;
+            background: #e5e7eb;
+        }
+
+        /* CARD BUTTONS */
+
+        .tt-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .tt-actions button {
+            cursor: pointer;
+            border: none;
+            border-radius: 9px;
+            padding: 9px 13px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* OPEN BUTTON */
+
+        .tt-open {
+            background: var(--ink);
+            color: white;
+            flex: 1;
+            min-width: 110px;
+        }
+
+        /* ACTIVATE BUTTON */
+
+        .tt-toggle {
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line) !important;
+        }
+
+        /* RENAME ICON BUTTON */
+
+        .tt-actions button[data-action="rename"] {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            font-size: 0;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .tt-actions button[data-action="rename"]::before {
+            content: "✎";
+            font-size: 19px;
+        }
+
+        /* DELETE */
+
+        .tt-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty-list {
+            background: var(--card);
+            border: 1px dashed var(--line);
+            border-radius: 15px;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        .empty-list h3 {
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .empty-list p {
+            color: var(--mute);
+            font-size: 13px;
+        }
+
+        /* FIXED ADD BUTTON */
+
+        .floating-add {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 15px;
+
+            background: var(--ink);
+            color: white;
+
+            font-size: 32px;
+            font-weight: 400;
+
+            cursor: pointer;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .floating-add:hover {
+            transform: translateY(-3px);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 20px 13px 100px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 23px;
+            }
+
+            .timetable-card {
+                padding: 15px;
+            }
+
+            .tt-actions {
+                gap: 7px;
+            }
+
+            .tt-open {
+                min-width: 100%;
+                order: -1;
+            }
+
+            .floating-add {
+                right: 18px;
+                bottom: 18px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
 
 </head>
+
 <body>
-  <h1>My timetable</h1>
-  <p id="backupNote" class="backup-note"></p>
 
-  <a class="day" href="day.html?day=monday">Monday</a>
-  <a class="day" href="day.html?day=tuesday">Tuesday</a>
-  <a class="day" href="day.html?day=wednesday">Wednesday</a>
-  <a class="day" href="day.html?day=thursday">Thursday</a>
-  <a class="day" href="day.html?day=friday">Friday</a>
-  <a class="day" href="day.html?day=saturday">Saturday</a>
-  <a class="day" href="day.html?day=sunday">Sunday</a>
+    <main class="dashboard">
 
-  <a class="day stats-link" href="statistics.html">Statistics</a>
-  <a class="day stats-link" href="edit.html">Edit timetable</a>
-  <a class="day stats-link" href="backup.html">Backup</a>
+        <!-- HEADER -->
 
-  <div id="welcome" class="subject" hidden>
-  <div class="title">Welcome</div>
-  <p class="hint">Your timetable is empty. Set it up once: create your subjects, then add them to each day in order.</p>
-  <a class="day stats-link" href="edit.html">Set up my timetable</a>
-</div>
+        <header class="dashboard-header">
 
-  <script src="store.js"></script>
-  <script>
-    // highlight today
-    const names = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
-    const today = names[new Date().getDay()];
-    const link = document.querySelector('a[href$="day=' + today + '"]');
-    if (link) link.classList.add("today");
+            <h1>Attendance Tracker</h1>
 
-    const noteEl = document.getElementById("backupNote");
+            <p>Manage your semesters and attendance timetables.</p>
 
-    if (namesInTimetable().length === 0) {
-      // first run: show the welcome box, skip the backup reminder
-      document.getElementById("welcome").hidden = false;
-    } else {
-      const age = backupAge();
-      if (age === null) {
-        noteEl.textContent = "No backup yet. Open Backup and make one.";
-        noteEl.classList.add("bad");
-      } else if (age > 7) {
-        noteEl.textContent = "Your last backup was " + age + " days ago.";
-        noteEl.classList.add("bad");
-      }
-    }
-  </script>
+        </header>
+
+
+        <!-- SUMMARY -->
+
+        <section class="dashboard-summary">
+
+            <div class="summary-card">
+
+                <span>Total Semesters</span>
+
+                <h2 id="totalTimetables">0</h2>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span>Active Semesters</span>
+
+                <h2 id="activeTimetables">0</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIMETABLE SECTION -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>My Semesters</h2>
+
+            </div>
+
+            <!-- JavaScript creates semester cards here -->
+
+            <div id="timetableList"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FIXED ADD BUTTON -->
+
+    <button
+        id="addTimetableBtn"
+        class="floating-add"
+        title="Add new semester"
+        aria-label="Add new semester">
+
+        +
+
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/store.js"></script>
+    <script src="js/dashboard.js"></script>
+
 </body>
+
 </html>
