@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Day | Attendance Tracker</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style1.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#14213d">
+
+    <!-- Icons -->
+    <link rel="icon" href="../icon-192.png">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Attendance">
+
+</head>
+
+<body>
+
+    <main class="day-page">
+
+        <!-- HEADER -->
+
+        <header class="day-header">
+
+            <div>
+                <h1 id="dayTitle">Monday</h1>
+                <p id="dateText"></p>
+            </div>
+
+            <a href="#" class="back" id="backButton">
+                ← Back
+            </a>
+
+        </header>
+
+
+        <!-- SUBJECT LIST -->
+
+        <div id="list"></div>
+
+
+        <!-- ADD SUBJECT -->
+
+        <div class="add-subject">
+
+            <select id="subjectSelect">
+                <option value="">Select Subject</option>
+            </select>
+
+            <button id="addSubjectBtn">Add</button>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/store.js"></script>
+    <script src="../js/day.js"></script>
+
+    <script>
+        // Preserve selected timetable when going back
+        document.getElementById("backButton").href =
+            "timetable.html?tt=" +
+            encodeURIComponent(currentTT.id);
+    </script>
+
+</body>
+</html>
